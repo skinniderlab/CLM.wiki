@@ -82,26 +82,33 @@ train_model
 ------------
 
 Sets the seed for generating random number with PyTorch, the built-in Python 'random' module, and the NumPy's random number generator
+
 Checks if CUDA is available on the system
     If true: sets the seeds for generating random numbers with PyTorch on all available GPUs
    (The steps above basically ensures that any randomness in the program behaves the same way every time its run, given the same input)
+
 Creates a dataset (SelfiesDataset or SmilesDataset object) based on the availability of the Selfies file
-Sets up a data loader that will provide batches of data from the dataset, shuffling the data, dropping the last batch if it's not full,
-    and padding teh sequences in each batch so they are all the same length (based on SmilesCollate class)
+Sets up a data loader that will provide batches of data from the dataset, shuffling the data, dropping the last batch if it's not full, and padding teh sequences in each batch so they are all the same length (based on SmilesCollate class)
+
 Initialize a RNN model based on the provided command line argument.
     Two possible types of models:
         1. RNN with an embedding layer
         2. OneHotRNN without an embedding layer (Only runs this if embedding_size = 0)
+
 Loads a pretrained model (if available)
+
 Initializes an Adam optimizer which will be used to update the model's weights during training
+
 Initializes the early stopping mechanism with the given patience value
-Implements a training loop for a machine learning model, implementing several functionalities such as batch processing, loss calculation,
-    gradient clipping, learning rate decay, logging, sampling, validation, and early stopping
+
+Implements a training loop for a machine learning model, implementing several functionalities such as batch processing, loss calculation, gradient clipping, learning rate decay, logging, sampling, validation, and early stopping
+
 Logs the final state of the training, recording the step at which the best model was found, and the corresponding loss value
+
 Loads a saved model's state dictionary from a file and applies it to the model
     (typically done to restore a model to a specific state, often the one that achieved the best performance on a validation set)
-Samples a set of SMILES string from the trained model until the desired sample size is reached
 
+Samples a set of SMILES string from the trained model until the desired sample size is reached
 
 Classes Used:
 1. SmilesDataset/ SelfiesDataset:
@@ -128,6 +135,7 @@ Classes Used:
         1. padding_token: stores the numerical value used to pad teh sequences in the batch
 
 Definitions:
+
 SELFIES (SELF-referencing Embedded Strings): textual representation of molecular structures designed to address some of the limitations
 and challenges associate with SMILES
     - Every string generated using the SELFIES alphabet, no matter how its constructed or modified, corresponds to a valid molecular graph
