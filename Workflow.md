@@ -30,9 +30,11 @@ augment-SMILES
 ------------
 
 Convert smiles into a numpy array
+
 Create enumerator of the smiles using the SmilesEnumerator class
     - The SmilesEnumerator class: For each SMILES string in the input file, the program generates up to 'enum_factor' different SMILES strings,
         - does this by repeatedly applying the randomize_smiles
+
     Key Methods:
      - randomize_smiles: Performs a randomization of a SMILES string using RDKit and returns the randomized SMILES string
 Generate different (randomized) SMILES strings using the 'randomize_smiles' method of SmilesEnumerator class
