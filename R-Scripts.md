@@ -71,13 +71,13 @@ database (COCONUT/FooDB/LOTUS/NORMAN)
 representation (SELFIES/SMILES)
 enum_factor = 0 (no data augmentation)
 sample_idx = 1            <--- this sets the random seed for the whole process.
-k = 10
-cv_fold = 1..10
+k = 10                    <-- k for k-fold validation
+cv_fold = 1..10           <-- which fold to use for testing? (for this instance of the run)
 
-input_file
-train_file
-test_file
-vocab_file
+input_file                <-- input
+train_file                <-- output
+test_file                 <-- output
+vocab_file                <-- output
 ```
 
 4 * 2 * 1 * 1 * 1 * 10 = 80 combos are created.
@@ -96,3 +96,14 @@ python python/inner-preprocess-prior-datasets.py \
   --test_file $test_file \     <--- created
   --vocab_file $vocab_file     <--- created
 ```
+
+#### inner-preprocess-prior-datasets.py
+
+This python script reads the input smiles file, and:
+  - uses `RDKit` to convert them to molecules.
+  - Remove solvents and ions have max 'hac' heavy atoms.
+  - Consider only molecules that have 1 of 10 "valid" atoms.
+  - uses a publicly available [SMILES enumerator](https://github.com/EBjerrum/SMILES-enumeration) to intelligently randomize and augment these smiles to satisfy `enum_factor`.
+  - If the passed in "representation" is "SELFIES", uses the `selfies` package to convert these smiles to selfies.
+  - Create a vocabulary for these smiles or selfies (for smiles this is a series of nested regular expression splits, for selfies the `selfies` package has functionality for this).
+  - Write out the test+train smiles/selfies and corresponding vocabulary to `.smi` and `.vocab` files respectively.
