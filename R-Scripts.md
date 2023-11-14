@@ -143,4 +143,4 @@ TODO
 
 ### 4) write-smiles-<COCONUT/FooDB/LOTUS/NORMAN>.R
 
-Takes in `.gz` file from `data/prior/<COCONUT/FooDB/LOTUS/NORMAN>/` and writes out individual smiles in `data/prior/raw/<COCONUT/FooDB/LOTUS/NORMAN>.txt` files.
+Takes in `.gz` files from `data/prior/<COCONUT/FooDB/LOTUS/NORMAN>/` (some of these are smile strings zipped up, others json, and yet others csv files..), and writes out individual smiles in `data/prior/raw/<COCONUT/FooDB/LOTUS/NORMAN>.txt` files.
