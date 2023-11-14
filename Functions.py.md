@@ -11,3 +11,6 @@ Paramenters:
 Functionalities: 
      1.  
 ```
+
+### remove_salts_solvents(mol, hac=3)
+Remove solvents and ions that have max 'hac' heavy atoms
