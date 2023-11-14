@@ -3,7 +3,7 @@ preprocess-gdb13.py
 ```
 Uses `argparse` to create a command line interface.
 Builds the CLI based on a grid file (`preprocess-gdb13-sample.txt`). It contains parameters that will be added as command-line options.
-Reads an input file specified by `args.input_file`, which contains SMILES strings.
+Reads an input file specified by `args.input_file`, which contains SMILES strings. Converts SMILES string into a list. 
 SMILES strings are converted to molecular representations using a function `clean_mols`.
 Performs a series of cleaning operations on the molecules, including:
         1. Removing salts and solvents
@@ -17,5 +17,6 @@ Generates a vocabulary from the processed strings and writes it to a file specif
 
 
 Functions used: 
-1. 
+1. clean_mols: constructs a list of molecules from a list of SMILES strings, replacing invalid molecules with None in the list.
+2. remove_salts_solvents(mol, hac=3)
 ```
