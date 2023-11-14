@@ -1,5 +1,5 @@
-preprocess-gdb13.py
--------------------
+preprocess-gdb13-sample.py
+--------------------------
 ```
 Uses `argparse` to create a command line interface.
 Builds the CLI based on a grid file (`preprocess-gdb13-sample.txt`). It contains parameters that will be added as command-line options.
