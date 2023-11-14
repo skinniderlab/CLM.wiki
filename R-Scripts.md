@@ -204,6 +204,49 @@ TODO
 
 # train-models :x:
 
+Goes from:
+```
+data/training_sets/<long_filename_with_params_in_filename>.smi
+data/training_sets/<long_filename_with_params_in_filename>.vocab
+...
+```
+to
+```
+data/models/<long_filename_with_params_in_filename>/SMILES.smi
+data/models/<long_filename_with_params_in_filename>/model.pt
+data/models/<long_filename_with_params_in_filename>/loss.csv
+data/models/<long_filename_with_params_in_filename>/timing.csv
+```
+
+Calls
+```
+python python/inner-train-models-RNN.py \
+  --database $database \
+  --representation $representation \
+  --enum_factor $enum_factor \
+  --n_molecules $n_molecules \
+  --min_tc $min_tc \
+  --sample_idx $sample_idx \
+  --rnn_type $rnn_type \
+  --embedding_size $embedding_size \
+  --hidden_size $hidden_size \
+  --n_layers $n_layers \
+  --dropout $dropout \
+  --batch_size $batch_size \
+  --learning_rate $learning_rate \
+  --max_epochs $max_epochs \
+  --patience $patience \
+  --log_every_steps $log_every_steps \
+  --log_every_epochs $log_every_epochs \
+  --sample_mols $sample_mols \
+  --input_file $input_file \        <-- input
+  --vocab_file $vocab_file \        <-- input
+  --smiles_file $smiles_file \      <-- output
+  --model_file $model_file \        <-- output
+  --loss_file $loss_file \          <-- output
+  --time_file $time_file            <-- output
+```
+
 # sample-molecules :x:
 
 # calculate-outcomes :x:
