@@ -204,6 +204,10 @@ TODO
 
 # train-models :x:
 
+## RNN
+
+Done for ChEMBL/GDB13 datasets.
+
 Goes from:
 ```
 data/training_sets/<long_filename_with_params_in_filename>.smi
@@ -246,6 +250,27 @@ python python/inner-train-models-RNN.py \
   --loss_file $loss_file \          <-- output
   --time_file $time_file            <-- output
 ```
+
+## Transformer
+
+Done for ChEMBL dataset (no GDB13).
+
+Same as the `RNN` case.
+
+Goes from:
+```
+data/training_sets/<long_filename_with_params_in_filename>.smi
+data/training_sets/<long_filename_with_params_in_filename>.vocab
+...
+```
+to
+```
+data/models/<long_filename_with_params_in_filename>/SMILES.smi
+data/models/<long_filename_with_params_in_filename>/model.pt
+data/models/<long_filename_with_params_in_filename>/loss.csv
+data/models/<long_filename_with_params_in_filename>/timing.csv
+```
+but `<long_filename_with_params_in_filename>` has `rnn_type=LSTM` somewhere in it.
 
 # sample-molecules :x:
 
