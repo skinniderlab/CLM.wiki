@@ -17,8 +17,14 @@ Augmentation
 Create enumerator of the smiles using the SmilesEnumerator class
          **(lines 92-107 almost exactly the same as the augment-SMILES)**
 If specified (when `args.enum_factor > 0`), the script augments the SMILES strings by generating random permutations.
+```
+Conversion to SMILES
+```
 If the `args.representation` is set to 'SELFIES', it converts SMILES strings to SELFIES format.
 Processed SMILES or SELFIES strings are written to an output file specified by `args.output_file`.
+```
+Writing to Vocabulary File
+```
 Generates a vocabulary from the processed strings and writes it to a file specified by `args.vocab_file`.
 ```
 
