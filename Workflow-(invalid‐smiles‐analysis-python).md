@@ -1,4 +1,4 @@
-preprocess-gdb13-sample.py
+# preprocess-gdb13-sample.py
 --------------------------
 ```
 Uses `argparse` to create a command line interface.
@@ -32,4 +32,20 @@ Functions used:
 1. [clean_mols](https://github.com/vineetbansal/NPS-generation/wiki/Functions.py#clean_molsmiles-representationsmiles-stereochemfalse)
 2. [remove_salts_solvents](https://github.com/vineetbansal/NPS-generation/wiki/Functions.py#remove_salts_solventsmol-hac3)
 3. [NeutraliseCharges](https://github.com/vineetbansal/NPS-generation/wiki/Functions.py#neutralisechargesmol-reactionsnone)
+
+
+# preprocess-gdb13.py
+(This is basically a subset of preprocess-gdb13-sample.py)
 ```
+1. Reads SMILES string from the input file
+2. Converts each SMILES string to molecules
+3. Removes Salts/ Solvents
+4. Removes Charges 
+5. Converts back to canonical SMILes and append those to output file. 
+```
+
+
+Functions used: 
+1. [clean_mols](https://github.com/vineetbansal/NPS-generation/wiki/Functions.py#clean_molsmiles-representationsmiles-stereochemfalse)
+2. [remove_salts_solvents](https://github.com/vineetbansal/NPS-generation/wiki/Functions.py#remove_salts_solventsmol-hac3)
+3. [NeutraliseCharges](https://github.com/vineetbansal/NPS-generation/wiki/Functions.py#neutralisechargesmol-reactionsnone)
