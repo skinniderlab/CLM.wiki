@@ -80,3 +80,9 @@ The program also keeps track of times taken for different functionality, such as
              4. Total Time
 All of these times are logged into a csv file, the name of which is provided as a command line argument.
 ```
+
+
+# inner-train-models-transfomer.py
+
+Everything is the same as the inner-train-models-RNN.py. The only difference is that this script initializes a Transformer model instead of RNN. 
+
