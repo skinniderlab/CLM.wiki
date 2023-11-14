@@ -272,14 +272,21 @@ data/models/<long_filename_with_params_in_filename>/timing.csv
 ```
 but `<long_filename_with_params_in_filename>` has `rnn_type=LSTM` somewhere in it.
 
+# calculate-outcomes :x:
+
 # sample-molecules :x:
 
-# calculate-outcomes :x:
+# break-SELFIES :x:
 
 # outcome-distrs :x:
 
 # generalization :x:
 
+# prior :x:
+
+# timing :x:
+
+Probably only in R (no inner python script)
+
 # figures :x:
 
-# prior :x:
