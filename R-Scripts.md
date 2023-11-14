@@ -1,64 +1,47 @@
 # Preprocessing
 
-## Data
+## Data to download
 ```
 gdb13.1M.freq.ll.smi - GDB-13, File with 1M smiles, from https://zenodo.org/records/7041051
+COCONUT?
+FooDB?
+LOTUS?
+NORMAN?
 ```
 
-### 1) outer-create-training-sets.R
+### 1) write-smiles-<COCONUT/FooDB/LOTUS/NORMAN>.R
 
-Creates `sh/grids/create-training-sets.txt` with columns:
+Takes in `.gz` files from `data/prior/<COCONUT/FooDB/LOTUS/NORMAN>/` (some of these are smile strings zipped up, others json, and yet others csv files..), and writes out individual smiles in `data/prior/raw/<COCONUT/FooDB/LOTUS/NORMAN>.txt` files.
+
+Goes from
 ```
-database (ChEMBL/GDB13)
-representation (SELFIES/SMILES)
-enum_factor (0/10/30)
-n_molecules (3e4, 1e5, 3e5)
-min_tc (0, 0.05, 0.1, 0.15)
-sample_idx (1..10)             <--- this is essentially a random seed for the whole process.
-
-output_file (path to output .smi file - name determined by all inputs)
-vocab_file (path to output .vocab file - name same as <output_file> but with extension .vocab)
+└── prior
+    ├── COCONUT
+    │   └── COCONUT_DB.smi.gz
+    ├── FooDB
+    │   └── Compound.json.gz
+    ├── LOTUS
+    │   └── LOTUS_DB.smi.gz
+    ├── NORMAN
+        └── NORMANSusDat_20Nov2019_wExpoHaz.csv.gz
 ```
-
-180 combos are created. We would normally have 2 * 2 * 3 * 3 * 4 * 10 = 1440 samples, but we only keep the ones that are at most one value "away" from the following defaults (for each of the these `sample_idx` iterates from 1 to 10).
-
+to
 ```
-defaults = list(database = 'ChEMBL',
-                representation = c('SMILES', 'SELFIES'),
-                enum_factor = 0,
-                n_molecules = 1e5,
-                min_tc = 0)
+└── prior
+    ├── COCONUT
+    │   └── COCONUT_DB.smi.gz
+    ├── FooDB
+    │   └── Compound.json.gz
+    ├── LOTUS
+    │   └── LOTUS_DB.smi.gz
+    ├── NORMAN
+    │   └── NORMANSusDat_20Nov2019_wExpoHaz.csv.gz
+    └── raw
+        ├── COCONUT.txt
+        ├── FooDB.txt
+        ├── LOTUS.txt
+        └── NORMAN.txt
 ```
-
-Each is passed to an instance of:
-```
-python python/inner-create-training-sets.py \
-  --database $database \
-  --representation $representation \
-  --enum_factor $enum_factor \
-  --n_molecules $n_molecules \
-  --min_tc $min_tc \
-  --sample_idx $sample_idx \
-  --output_file $output_file \
-  --vocab_file $vocab_file
-```
-
-#### inner-create-training-sets.py
-
-Each of the "database"s corresponds to files:
-```
-ChEMBL -> /Genomics/skinniderlab/invalid-smiles-analysis/ChEMBL/chembl_28_smiles.txt
-
-GDB13 -> /Genomics/skinniderlab/invalid-smiles-analysis/GDB-13/gdb13_smiles.txt
-```
-
-This python script reads the input smiles file, and:
-  - uses `RDKit` to convert them to molecules.
-  - tries `max_tries` times (100) to take a random smile out of this, and use "Tanimoto coefficients" of "fingerprint similarity" (RDKit functionality) of other molecules to this one, and filters these by `min_tc`. Tries to get `n_molecules` this way (error out if this can't be done).
-  - uses a publicly available [SMILES enumerator](https://github.com/EBjerrum/SMILES-enumeration) to intelligently randomize and augment these smiles to satisfy `enum_factor`.
-  - If the passed in "representation" is "SELFIES", uses the `selfies` package to convert these smiles to selfies.
-  - Create a vocabulary for these smiles or selfies (for smiles this is a series of nested regular expression splits, for selfies the `selfies` package has functionality for this).
-  - Write out the smiles/selfies and corresponding vocabulary to `.smi` and `.vocab` files respectively.
 
 ### 2) outer-preprocess-prior-datasets.R
 
@@ -113,7 +96,62 @@ This python script reads the input smiles file, and:
   - Create a vocabulary for these smiles or selfies (for smiles this is a series of nested regular expression splits, for selfies the `selfies` package has functionality for this).
   - Write out the test+train smiles/selfies and corresponding vocabulary to `.smi` and `.vocab` files respectively.
 
-### 3) outer-preprocess-gdb13-sample.R
+### 3) outer-create-training-sets.R
+
+Creates `sh/grids/create-training-sets.txt` with columns:
+```
+database (ChEMBL/GDB13)
+representation (SELFIES/SMILES)
+enum_factor (0/10/30)
+n_molecules (3e4, 1e5, 3e5)
+min_tc (0, 0.05, 0.1, 0.15)
+sample_idx (1..10)             <--- this is essentially a random seed for the whole process.
+
+output_file (path to output .smi file - name determined by all inputs)
+vocab_file (path to output .vocab file - name same as <output_file> but with extension .vocab)
+```
+
+180 combos are created. We would normally have 2 * 2 * 3 * 3 * 4 * 10 = 1440 samples, but we only keep the ones that are at most one value "away" from the following defaults (for each of the these `sample_idx` iterates from 1 to 10).
+
+```
+defaults = list(database = 'ChEMBL',
+                representation = c('SMILES', 'SELFIES'),
+                enum_factor = 0,
+                n_molecules = 1e5,
+                min_tc = 0)
+```
+
+Each is passed to an instance of:
+```
+python python/inner-create-training-sets.py \
+  --database $database \
+  --representation $representation \
+  --enum_factor $enum_factor \
+  --n_molecules $n_molecules \
+  --min_tc $min_tc \
+  --sample_idx $sample_idx \
+  --output_file $output_file \
+  --vocab_file $vocab_file
+```
+
+#### inner-create-training-sets.py
+
+Each of the "database"s corresponds to files:
+```
+ChEMBL -> /Genomics/skinniderlab/invalid-smiles-analysis/ChEMBL/chembl_28_smiles.txt
+
+GDB13 -> /Genomics/skinniderlab/invalid-smiles-analysis/GDB-13/gdb13_smiles.txt
+```
+
+This python script reads the input smiles file, and:
+  - uses `RDKit` to convert them to molecules.
+  - tries `max_tries` times (100) to take a random smile out of this, and use "Tanimoto coefficients" of "fingerprint similarity" (RDKit functionality) of other molecules to this one, and filters these by `min_tc`. Tries to get `n_molecules` this way (error out if this can't be done).
+  - uses a publicly available [SMILES enumerator](https://github.com/EBjerrum/SMILES-enumeration) to intelligently randomize and augment these smiles to satisfy `enum_factor`.
+  - If the passed in "representation" is "SELFIES", uses the `selfies` package to convert these smiles to selfies.
+  - Create a vocabulary for these smiles or selfies (for smiles this is a series of nested regular expression splits, for selfies the `selfies` package has functionality for this).
+  - Write out the smiles/selfies and corresponding vocabulary to `.smi` and `.vocab` files respectively.
+
+### 4) outer-preprocess-gdb13-sample.R
 
 Creates `sh/grids/preprocess-gdb13-sample.txt` with columns:
 ```
@@ -140,7 +178,3 @@ python python/preprocess-gdb13-sample.py \
 #### preprocess-gdb13-sample.py
 
 TODO
-
-### 4) write-smiles-<COCONUT/FooDB/LOTUS/NORMAN>.R
-
-Takes in `.gz` files from `data/prior/<COCONUT/FooDB/LOTUS/NORMAN>/` (some of these are smile strings zipped up, others json, and yet others csv files..), and writes out individual smiles in `data/prior/raw/<COCONUT/FooDB/LOTUS/NORMAN>.txt` files.
