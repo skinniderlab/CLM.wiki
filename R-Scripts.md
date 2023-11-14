@@ -104,7 +104,7 @@ This python script reads the input smiles file, and:
 
 ### 3) outer-create-training-sets.R
 
-Generates training files for ChEMBL/GDB13, like:
+Step responsible for generating training files for ChEMBL/GDB13, like:
 ```
 data/training_sets/input-database=ChEMBL-representation=SELFIES-enum_factor=0-n_molecules=1e+05-min_tc=0.1-sample_idx=6-n_steps=4.smi
 data/training_sets/input-database=ChEMBL-representation=SELFIES-enum_factor=0-n_molecules=1e+05-min_tc=0.1-sample_idx=6-n_steps=4.vocabulary
@@ -165,6 +165,16 @@ This python script reads the input smiles file, and:
   - Write out the smiles/selfies and corresponding vocabulary to `.smi` and `.vocab` files respectively.
 
 ### 4) outer-preprocess-gdb13-sample.R
+
+Step responsible to go from:
+```
+data/GDB13/gdb13.1M.freq.ll.smi
+```
+to files like:
+```
+data/GDB13/inputs/gdb13-1M-representation=SELFIES-enum_factor=0.csv 
+...
+```
 
 Creates `sh/grids/preprocess-gdb13-sample.txt` with columns:
 ```
