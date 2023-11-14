@@ -112,3 +112,31 @@ This python script reads the input smiles file, and:
   - If the passed in "representation" is "SELFIES", uses the `selfies` package to convert these smiles to selfies.
   - Create a vocabulary for these smiles or selfies (for smiles this is a series of nested regular expression splits, for selfies the `selfies` package has functionality for this).
   - Write out the test+train smiles/selfies and corresponding vocabulary to `.smi` and `.vocab` files respectively.
+
+### outer-preprocess-gdb13-sample.R
+
+Creates `sh/grids/preprocess-gdb13-sample.txt` with columns:
+```
+representation (SELFIES/SMILES)
+enum_factor = 0 (no data augmentation)
+
+input_file                <-- input
+output_file               <-- output
+vocab_file                <-- output
+```
+
+2 * 1 = 2 combos are created.
+
+Each is passed to an instance of:
+```
+python python/preprocess-gdb13-sample.py \
+  --representation $representation \
+  --enum_factor $enum_factor \
+  --input_file $input_file \          <-  gdb13.1M.freq.ll.smi file with 1M smiles
+  --output_file $output_file \        <-- created
+  --vocab_file $vocab_file            <-- created
+```
+
+#### preprocess-gdb13-sample.py
+
+TODO
