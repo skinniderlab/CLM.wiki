@@ -121,3 +121,32 @@ Calculates the number of hydrogen bond donors in each molecule in the org_mols l
 Calculates the number of hydrogen bond acceptors in each molecule in the org_mols list.
 ```
 All of the steps above are the same as the ones in `NPS_generation/calculate_outcomes.py`
+```
+Creates an outcome data frame and calculates the following outcome:
+           1. Percentage of Valid Molecules generated 
+           2. Percentage of Novel Molecules generated 
+           3. Percentage of Unique Molecules generated
+Removes known molecules before calculating divergence metrics (NPS_generation/calculate_outcomes.py doesn't include this step)
+           4. K-L divergence, Jensen-Shannon distance, and Wasserstein distance of heteroatom distribution
+           5. Jensen-Shannon distance of molecular weight
+           6. Jensen-Shannon distance of LogP
+           7. Jensen-Shannon distance of Bertz topological complexity
+           8. Jensen-Shannon distance of QED
+           9. Jensen-Shannon distance of TPSA
+           10 External and Internal nearest-neighbor
+           11. Jensen-Shannon distance of rings, aliphatic rings, and aromatic rings
+           12. Jensen-Shannon distance of SA Score 
+           13. Jensen-Shannon distance of NP Score
+           14. Jensen-Shannon distance of SP3 Carbons
+           15. Jensen-Shannon distance of notable bonds
+           16. Jensen-Shannon distance of Percentage of StereoCenters
+           17. Jensen-Shannon distance of Murcko Scaffold
+           18. Jensen-Shannon distance of Number of Hydrogen donors and acceptor
+           19. Jensen-Shannon distance of Frechnet ChemNet distance 
+
+Writes the data frame into a csv file with the name provided as one of the command line arguments
+```
+
+The difference between `python/inner-calculate-outcomes.py `and `NPS_generation/calculate_outcomes.py` are:
+1. `python/inner-calculate-outcomes.py ` doesn't calculate Internal and External diversity of the generated molecules but `NPS_generation/calculate_outcomes.py` does
+2. The divergence metrics calculated for `python/inner-calculate-outcomes.py ` and `NPS_generation/calculate_outcomes.py` are essentially the same except `NPS_generation/calculate_outcomes.py` calculates KL divergence and Wasserstein distance in addition to Jensen-Shannon distance for steps (5 - 19) mentioned above
