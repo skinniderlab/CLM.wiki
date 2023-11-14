@@ -150,3 +150,31 @@ Writes the data frame into a csv file with the name provided as one of the comma
 The difference between `python/inner-calculate-outcomes.py `and `NPS_generation/calculate_outcomes.py` are:
 1. `python/inner-calculate-outcomes.py ` doesn't calculate Internal and External diversity of the generated molecules but `NPS_generation/calculate_outcomes.py` does
 2. The divergence metrics calculated for `python/inner-calculate-outcomes.py ` and `NPS_generation/calculate_outcomes.py` are essentially the same except `NPS_generation/calculate_outcomes.py` calculates KL divergence and Wasserstein distance in addition to Jensen-Shannon distance for steps (5 - 19) mentioned above
+
+# inner-sample-molecules-RNN.py
+
+```
+Checks if CUDA is available on the system
+    If true: sets the seeds for generating random numbers with PyTorch on all available GPUs
+Creates a dataset (SelfiesDataset or SmilesDataset object) based on the availability of the Selfies file
+Initialize a RNN model based on the provided command line argument such as:
+              1. Batch Processing
+              2. Loss Calculation
+              3. Validation Loss
+              4. Early Stopping
+          * The following functionalities are in NPS_generation/train_models.py but not here (Gradient clipping, learning rate decay, logging, sampling)
+Loads a pretrained model
+Generates sampled SMILES and Losses values by calling the 'sample' method on a 'model' object (NPS_generation/sample_molecules stores Negative Log-Likelihood (NLL) instead of Loss)
+Writes the sampled SMILES and NLL values to a file
+The program also keeps track of times taken for different functionality, such as: 
+             1. Load Time 
+             2. Train Time
+             3. Sample Time
+             4. Total Time
+All of these times are logged into a csv file, the name of which is provided as a command line argument.
+```
+
+# inner-sample-molecules-transformer.py
+
+```
+```
