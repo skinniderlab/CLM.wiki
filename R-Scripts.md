@@ -15,7 +15,7 @@ output_file (path to output .smi file - name determined by all inputs)
 vocab_file (path to output .vocab file - name same as <output_file> but with extension .vocab)
 ```
 
-180 combos are created. We would normally have 2 * 2 * 3 * 3 * 4 * 10 = 1440 samples, but we only keep the ones that are at most one value "away" from the following defaults:
+180 combos are created. We would normally have 2 * 2 * 3 * 3 * 4 * 10 = 1440 samples, but we only keep the ones that are at most one value "away" from the following defaults (for each of the these `sample_idx` iterates from 1 to 10).
 
 ```
 defaults = list(database = 'ChEMBL',
