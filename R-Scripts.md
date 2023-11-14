@@ -1,4 +1,9 @@
-## Preprocessing
+# Preprocessing
+
+## Data
+```
+gdb13.1M.freq.ll.smi - GDB-13, File with 1M smiles, from https://zenodo.org/records/7041051
+```
 
 ### outer-create-training-sets.R
 
