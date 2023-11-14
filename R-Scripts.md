@@ -11,8 +11,6 @@ NORMAN?
 
 ### 1) write-smiles-<COCONUT/FooDB/LOTUS/NORMAN>.R
 
-Takes in `.gz` files from `data/prior/<COCONUT/FooDB/LOTUS/NORMAN>/` (some of these are smile strings zipped up, others json, and yet others csv files..), and writes out individual smiles in `data/prior/raw/<COCONUT/FooDB/LOTUS/NORMAN>.txt` files.
-
 Goes from
 ```
 └── prior
@@ -42,6 +40,7 @@ to
         ├── LOTUS.txt
         └── NORMAN.txt
 ```
+by unzipping the input files.
 
 ### 2) outer-preprocess-prior-datasets.R
 
