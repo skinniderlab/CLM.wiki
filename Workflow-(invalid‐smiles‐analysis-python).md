@@ -53,4 +53,15 @@ Functions used:
 # inner-train-models-RNN.py
 
 ```
+Checks if CUDA is available on the system
+    If true: sets the seeds for generating random numbers with PyTorch on all available GPUs
+   (The steps above basically ensures that any randomness in the program behaves the same way every time its run, given the same input)
+
+Creates a dataset (SelfiesDataset or SmilesDataset object) based on the availability of the Selfies file
+Initialize a RNN model based on the provided command line argument.
+Sets up a data loader that will provide batches of data from the dataset, shuffling the data, and collating (need to see how)
+Initializes an Adam optimizer which will be used to update the model's weights during training
+Initializes the early stopping mechanism with the given patience value
+
+
 ```
