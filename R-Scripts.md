@@ -36,7 +36,6 @@ python python/inner-create-training-sets.py \
   --sample_idx $sample_idx \
   --output_file $output_file \
   --vocab_file $vocab_file
-done
 ```
 
 #### inner-create-training-sets.py
@@ -85,5 +84,15 @@ vocab_file
 
 Each is passed to an instance of:
 ```
-python inner-preprocess-prior-datasets.py
+python python/inner-preprocess-prior-datasets.py \
+  --database $database \
+  --representation $representation \
+  --enum_factor $enum_factor \
+  --sample_idx $sample_idx \
+  --k $k \
+  --cv_fold $cv_fold \
+  --input_file $input_file \
+  --train_file $train_file \   <--- created
+  --test_file $test_file \     <--- created
+  --vocab_file $vocab_file     <--- created
 ```
