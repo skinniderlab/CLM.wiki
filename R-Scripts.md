@@ -5,7 +5,7 @@
 gdb13.1M.freq.ll.smi - GDB-13, File with 1M smiles, from https://zenodo.org/records/7041051
 ```
 
-### outer-create-training-sets.R
+### 1) outer-create-training-sets.R
 
 Creates `sh/grids/create-training-sets.txt` with columns:
 ```
@@ -60,7 +60,7 @@ This python script reads the input smiles file, and:
   - Create a vocabulary for these smiles or selfies (for smiles this is a series of nested regular expression splits, for selfies the `selfies` package has functionality for this).
   - Write out the smiles/selfies and corresponding vocabulary to `.smi` and `.vocab` files respectively.
 
-### outer-preprocess-prior-datasets.R
+### 2) outer-preprocess-prior-datasets.R
 
 Constructs `data/prior/inputs` from `/data/prior/raw`
 
@@ -113,7 +113,7 @@ This python script reads the input smiles file, and:
   - Create a vocabulary for these smiles or selfies (for smiles this is a series of nested regular expression splits, for selfies the `selfies` package has functionality for this).
   - Write out the test+train smiles/selfies and corresponding vocabulary to `.smi` and `.vocab` files respectively.
 
-### outer-preprocess-gdb13-sample.R
+### 3) outer-preprocess-gdb13-sample.R
 
 Creates `sh/grids/preprocess-gdb13-sample.txt` with columns:
 ```
@@ -140,3 +140,7 @@ python python/preprocess-gdb13-sample.py \
 #### preprocess-gdb13-sample.py
 
 TODO
+
+### 4) write-smiles-<COCONUT/FooDB/LOTUS/NORMAN>.R
+
+Takes in `.gz` file from `data/prior/<COCONUT/FooDB/LOTUS/NORMAN>/` and writes out individual smiles in `data/prior/raw/<COCONUT/FooDB/LOTUS/NORMAN>.txt` files.
