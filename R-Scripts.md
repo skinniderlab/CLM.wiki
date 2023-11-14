@@ -201,3 +201,17 @@ python python/preprocess-gdb13-sample.py \
 #### preprocess-gdb13-sample.py
 
 TODO
+
+# train-models :x:
+
+# sample-molecules :x:
+
+# calculate-outcomes :x:
+
+# outcome-distrs :x:
+
+# generalization :x:
+
+# figures :x:
+
+# prior :x:
