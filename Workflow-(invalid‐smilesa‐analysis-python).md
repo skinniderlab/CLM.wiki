@@ -1,0 +1,17 @@
+preprocess-gdb13.py
+-------------------
+```
+Uses `argparse` to create a command line interface.
+Builds the CLI based on a grid file (`preprocess-gdb13-sample.txt`). It contains parameters that will be added as command-line options.
+Reads an input file specified by `args.input_file`, which contains SMILES strings.
+SMILES strings are converted to molecular representations using a function `clean_mols`.
+Performs a series of cleaning operations on the molecules, including:
+        1. Removing salts and solvents
+        2. Neutralizing charges
+        3. Removing invalid atoms based on a defined set of valid atomic symbols.
+Cleaned molecules are converted back to canonical SMILES strings.
+If specified (when `args.enum_factor > 0`), the script augments the SMILES strings by generating random permutations.
+If the `args.representation` is set to 'SELFIES', it converts SMILES strings to SELFIES format.
+Processed SMILES or SELFIES strings are written to an output file specified by `args.output_file`.
+Generates a vocabulary from the processed strings and writes it to a file specified by `args.vocab_file`.
+```
