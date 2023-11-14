@@ -58,6 +58,8 @@ This python script reads the input smiles file, and:
 
 ### outer-preprocess-prior-datasets.R
 
+Constructs `data/prior/inputs` from `/data/prior/raw`
+
 There are 4 "raw" datasets (smile files), with the following no. of lines:
   - 407270 COCONUT.txt
   - 69606 FooDB.txt
