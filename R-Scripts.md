@@ -56,4 +56,11 @@ This python script reads the input smiles file, and:
   - Create a vocabulary for these smiles or selfies (for smiles this is a series of nested regular expression splits, for selfies the `selfies` package has functionality for this).
   - Write out the smiles/selfies and corresponding vocabulary to `.smi` and `.vocab` files respectively.
 
+### outer-preprocess-prior-datasets.R
+
+There are 4 "raw" datasets (smile files), with the following no. of lines:
+  - 407270 COCONUT.txt
+  - 69606 FooDB.txt
+  - 276500 LOTUS.txt
+  - 65613 NORMAN.txt
 
