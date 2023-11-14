@@ -14,9 +14,9 @@ If specified (when `args.enum_factor > 0`), the script augments the SMILES strin
 If the `args.representation` is set to 'SELFIES', it converts SMILES strings to SELFIES format.
 Processed SMILES or SELFIES strings are written to an output file specified by `args.output_file`.
 Generates a vocabulary from the processed strings and writes it to a file specified by `args.vocab_file`.
-
+```
 
 Functions used: 
-1. clean_mols: constructs a list of molecules from a list of SMILES strings, replacing invalid molecules with None in the list.
+1. [clean_mols](https://github.com/vineetbansal/NPS-generation/wiki/Functions.py#clean_molsmiles-representationsmiles-stereochemfalse)
 2. remove_salts_solvents(mol, hac=3)
 ```
