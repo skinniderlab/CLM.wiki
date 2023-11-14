@@ -41,7 +41,7 @@ Functions used:
 2. Converts each SMILES string to molecules
 3. Removes Salts/ Solvents
 4. Removes Charges 
-5. Converts back to canonical SMILes and append those to output file. 
+5. Converts back to canonical SMILES and append those to output file. 
 ```
 
 
