@@ -66,3 +66,24 @@ There are 4 "raw" datasets (smile files), with the following no. of lines:
   - 276500 LOTUS.txt
   - 65613 NORMAN.txt
 
+Creates `sh/grids/preprocess-prior-datasets.txt` with columns:
+```
+database (COCONUT/FooDB/LOTUS/NORMAN)
+representation (SELFIES/SMILES)
+enum_factor = 0 (no data augmentation)
+sample_idx = 1            <--- this sets the random seed for the whole process.
+k = 10
+cv_fold = 1..10
+
+input_file
+train_file
+test_file
+vocab_file
+```
+
+4 * 2 * 1 * 1 * 1 * 10 = 80 combos are created.
+
+Each is passed to an instance of:
+```
+python inner-preprocess-prior-datasets.py
+```
