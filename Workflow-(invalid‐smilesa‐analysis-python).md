@@ -14,4 +14,8 @@ If specified (when `args.enum_factor > 0`), the script augments the SMILES strin
 If the `args.representation` is set to 'SELFIES', it converts SMILES strings to SELFIES format.
 Processed SMILES or SELFIES strings are written to an output file specified by `args.output_file`.
 Generates a vocabulary from the processed strings and writes it to a file specified by `args.vocab_file`.
+
+
+Functions used: 
+1. 
 ```
