@@ -7,7 +7,7 @@ representation (SELFIES/SMILES)
 enum_factor (0/10/30)
 n_molecules (3e4, 1e5, 3e5)
 min_tc (0, 0.05, 0.1, 0.15)
-sample_idx (1..10)
+sample_idx (1..10)             <--- this is essentially a random seed for the whole process.
 
 output_file (path to output .smi file - name determined by all inputs)
 vocab_file (path to output .vocab file - name same as <output_file> but with extension .vocab)
@@ -37,8 +37,21 @@ python python/inner-create-training-sets.py \
 done
 ```
 
-Each of the "database"s corresponds to files:
+#### inner-create-training-sets.py
 
+Each of the "database"s corresponds to files:
+```
 ChEMBL -> /Genomics/skinniderlab/invalid-smiles-analysis/ChEMBL/chembl_28_smiles.txt
 
 GDB13 -> /Genomics/skinniderlab/invalid-smiles-analysis/GDB-13/gdb13_smiles.txt
+```
+
+This python script reads the input smiles file, and:
+  - uses `RDKit` to convert them to molecules.
+  - tries `max_tries` times (100) to take a random smile out of this, and use "Tanimoto coefficients" of "fingerprint similarity" (RDKit functionality) of other molecules to this one, and filters these by `min_tc`. Tries to get `n_molecules` this way (error out if this can't be done).
+  - uses a publicly available [SMILES enumerator](https://github.com/EBjerrum/SMILES-enumeration) to intelligently randomize and augment these smiles to satisfy `enum_factor`.
+  - If the passed in "representation" is "SELFIES", uses the `selfies` package to convert these smiles to selfies.
+  - Create a vocabulary for these smiles or selfies (for smiles this is a series of nested regular expression splits, for selfies the `selfies` package has functionality for this).
+  - Write out the smiles/selfies and corresponding vocabulary to `.smi` and `.vocab` files respectively.
+
+
