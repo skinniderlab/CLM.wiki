@@ -44,7 +44,14 @@ by unzipping the input files.
 
 ### 2) outer-preprocess-prior-datasets.R
 
-Constructs `data/prior/inputs` from `/data/prior/raw`
+Goes from files in `/data/prior/raw/*.txt` to
+
+```
+data/prior/inputs/train-database=COCONUT-representation=SMILES-enum_factor=0-sample_idx=1-k=10-cv_fold=8.csv
+data/prior/inputs/test-database=COCONUT-representation=SMILES-enum_factor=0-sample_idx=1-k=10-cv_fold=8.csv
+data/prior/inputs/train-database=COCONUT-representation=SMILES-enum_factor=0-sample_idx=1-k=10-cv_fold=8.vocabulary
+...
+```
 
 There are 4 "raw" datasets (smile files), with the following no. of lines:
   - 407270 COCONUT.txt
