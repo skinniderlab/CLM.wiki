@@ -202,7 +202,7 @@ python python/preprocess-gdb13-sample.py \
 
 TODO
 
-# train-models :x:
+# train-models :white_check_mark:
 
 ## RNN
 
