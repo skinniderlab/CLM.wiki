@@ -19,4 +19,5 @@ Generates a vocabulary from the processed strings and writes it to a file specif
 Functions used: 
 1. [clean_mols](https://github.com/vineetbansal/NPS-generation/wiki/Functions.py#clean_molsmiles-representationsmiles-stereochemfalse)
 2. [remove_salts_solvents](https://github.com/vineetbansal/NPS-generation/wiki/Functions.py#remove_salts_solventsmol-hac3)
+3. [NeutraliseCharges](https://github.com/vineetbansal/NPS-generation/wiki/Functions.py#neutralisechargesmol-reactionsnone)
 ```
