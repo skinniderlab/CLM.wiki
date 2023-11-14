@@ -9,7 +9,14 @@ Performs a series of cleaning operations on the molecules, including:
         1. Removing salts and solvents
         2. Neutralizing charges
         3. Removing invalid atoms based on a defined set of valid atomic symbols.
+                  * Valid = ['Br', 'C', 'Cl', 'F', 'H', 'I', 'N', 'O', 'P', 'S']
 Cleaned molecules are converted back to canonical SMILES strings.
+```
+Augmentation
+```
+Create enumerator of the smiles using the SmilesEnumerator class
+    - The SmilesEnumerator class: For each SMILES string in the input file, the program generates up to 'enum_factor' different SMILES strings,
+        - does this by repeatedly applying the randomize_smiles
 If specified (when `args.enum_factor > 0`), the script augments the SMILES strings by generating random permutations.
 If the `args.representation` is set to 'SELFIES', it converts SMILES strings to SELFIES format.
 Processed SMILES or SELFIES strings are written to an output file specified by `args.output_file`.
