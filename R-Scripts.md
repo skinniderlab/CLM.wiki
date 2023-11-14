@@ -13,7 +13,17 @@ output_file (path to output .smi file - name determined by all inputs)
 vocab_file (path to output .vocab file - name same as <output_file> but with extension .vocab)
 ```
 
-180 combos are created. Each is passed to an instance of:
+180 combos are created. We would normally have 2*2*3*3*4*10 = 1440 samples, but we only keep the ones that are only one step away from the following defaults:
+
+```
+defaults = list(database = 'ChEMBL',
+                representation = c('SMILES', 'SELFIES'),
+                enum_factor = 0,
+                n_molecules = 1e5,
+                min_tc = 0)
+```
+
+Each is passed to an instance of:
 ```
 python python/inner-create-training-sets.py \
   --database $database \
