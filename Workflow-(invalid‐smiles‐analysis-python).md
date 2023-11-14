@@ -73,5 +73,10 @@ Logs the final state of the training, recording the step at which the best model
 Loads a saved model's state dictionary from a file and applies it to the model
 Samples a set of SMILES string from the trained model until the desired sample size is reached
            ** lines (159-168) from inner-train-models-RNN.py essentially the same as lines (280-289) from train_model.py
-
+The program also keeps track of times taken for different functionality, such as: 
+             1. Load Time 
+             2. Train Time
+             3. Sample Time
+             4. Total Time
+All of these times are logged into a csv file, the name of which is provided as a command line argument.
 ```
