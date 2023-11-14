@@ -177,4 +177,8 @@ All of these times are logged into a csv file, the name of which is provided as 
 # inner-sample-molecules-transformer.py
 
 ```
+Everything is the same as the inner-sample-molecules-RNN.py. The only difference is that this program initializes a Transformer model instead of RNN.
+
+This program also doesn't track gradients implied by 'with torch.no_grad()'
 ```
+
