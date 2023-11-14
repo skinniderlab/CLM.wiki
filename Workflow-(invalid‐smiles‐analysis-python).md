@@ -62,6 +62,16 @@ Initialize a RNN model based on the provided command line argument.
 Sets up a data loader that will provide batches of data from the dataset, shuffling the data, and collating (need to see how)
 Initializes an Adam optimizer which will be used to update the model's weights during training
 Initializes the early stopping mechanism with the given patience value
-
+Implements a training loop for a machine learning model, implementing several functionalities such as:
+              1. Batch Processing
+              2. Loss Calculation
+              3. Validation Loss
+              4. Early Stopping
+          * The following functionalities are in NPS_generation/train_models.py but not here (Gradient clipping, learning rate decay, logging, sampling)
+Logs the final state of the training, recording the step at which the best model was found, and the corresponding loss value
+           ** lines (148-153) from inner-train-models-RNN.py essentially the same as lines (272-277) from train_model.py
+Loads a saved model's state dictionary from a file and applies it to the model
+Samples a set of SMILES string from the trained model until the desired sample size is reached
+           ** lines (159-168) from inner-train-models-RNN.py essentially the same as lines (280-289) from train_model.py
 
 ```
