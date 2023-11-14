@@ -1,4 +1,4 @@
-# Preprocessing
+# Preprocessing :white_check_mark:
 
 ## Data to download
 ```
