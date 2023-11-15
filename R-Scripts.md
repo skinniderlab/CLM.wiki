@@ -370,7 +370,7 @@ python python/inner-sample-molecules-RNN.py \
   --nvstat_file $nvstat_file
 ```
 
-## outer-parse-valid-SMILES-RNN
+## outer-parse-valid-SMILES
 
 Goes from
 ```
@@ -409,6 +409,40 @@ python python/inner-parse-valid-SMILES.py \
   --time_file $time_file
 done
 ```
+
+## outer-consolidate-transformer-samples
+
+Goes from
+```
+data/training_sets/<long_filename_with_params_in_filename>.vocab
+data/sample/<long_filename_with_params_in_filename>/sample-$.csv
+data/sample/<long_filename_with_params_in_filename>/time-$.csv
+```
+(where `$` is wildcard from 1 to n)
+
+to
+```
+data/sample/<long_filename_with_params_in_filename>/sample-0.csv
+```
+The "inner" file in this case is also an R script that simply concatenates all `sample-$` files together.
+
+## outer-write-valid-by-decile
+
+Goes from
+```
+data/sample/<long_filename_with_params_in_filename>/sample-1-valid.csv
+data/sample/<long_filename_with_params_in_filename>/sample-1-valid-time.csv
+```
+to
+```
+data/valid_by_decile/<long_filename_with_params_in_filename>__sample-1-valid-deciles.csv
+```
+
+Calls an inner R script.
+The input "valid" files have columns:
+'loss', 'smiles', 'tokens', 'msg', 'error'
+We filter out rows where `msg` is not `valid`, group rows by `ntile(loss, n = 10)`, and calculate the mean/median of `loss`, as well as the mean of `valid`, and dump these statistics in the output csv file.
+
 
 # break-SELFIES :x:
 
