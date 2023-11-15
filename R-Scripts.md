@@ -272,7 +272,7 @@ data/models/<long_filename_with_params_in_filename>/timing.csv
 ```
 but `<long_filename_with_params_in_filename>` has `rnn_type=LSTM` somewhere in it.
 
-# calculate-outcomes :x:
+# calculate-outcomes-<RNN/transformer> :white_check_mark:
 
 For the `ChEMBL` and `GDB13` datasets (and for both `SMILES` and `SELFIES`), and for a bunch of parameters (essentially going through all the param combos that were used in the `train-models` step), go from
 
@@ -308,6 +308,17 @@ python python/inner-calculate-outcomes.py \
   --sampled_file $sampled_file \
   --time_file $time_file \
   --output_file $output_file
+```
+
+# summarise-calculate-outcomes-<RNN/transformer>
+
+Summarizes data for further R use. Goes from:
+```
+data/outcomes/<long_filename_with_params_in_filename>/outcomes.csv
+```
+to
+```
+data/summary/calculate-outcomes/calculate-outcomes-<RNN/transformer>.rds
 ```
 
 # sample-molecules :x:
