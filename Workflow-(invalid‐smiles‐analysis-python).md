@@ -198,7 +198,53 @@ Reads the temporary file, and calculates the frequency of each canonical SMILES
 Saves the frequency into the output file provided as a command line argument 
 Keeps track of total time taken for the script to run and saves it in a csv file 
 ```
-
+Definitions:
 ```
 Semantic constraints: Rules or guidelines that determine what constitutes a valid or meaningful structure in the context of SELFIES. They ensure that the string accurately represents a possible chemical structure. For example, a semantic constraint might dictate how atoms can be connected or wha types of bonds are permissible. 
+```
+
+#inner-write-outcome-distr.py
+
+```
+Reads SMILES/SELFIES from the input and converts it to a list 
+Subsample to a more tractable number of molecules 
+Replaces the original smiles list with a new list that is a random sample taken from the original list
+Converts SMILES to molecules 
+Calculates various chemical descriptors for the molecules 
+
+
+*------------------------------------------------*-------------------------------------------------------------------*
+| Descriptor                                     | Method                                                            |
+|------------------------------------------------|-------------------------------------------------------------------|
+| Heteroatom Distribution                        | Counting atom symbols in each molecule                            |
+|------------------------------------------------|-------------------------------------------------------------------|
+| Murcko Scaffolds                               | Generating Murcko scaffold SMILES for each molecule               |
+|------------------------------------------------|-------------------------------------------------------------------|
+| Molecular Weights (MWs)                        | Using `Descriptors.MolWt`                                         |
+|------------------------------------------------|-------------------------------------------------------------------|
+| LogP                                           | Using `Descriptors.MolLogP`                                       |
+|------------------------------------------------|-------------------------------------------------------------------|
+| Bertz Topological Complexity (TC)              | Using `BertzCT`                                                   |
+|------------------------------------------------|-------------------------------------------------------------------|
+| Topological Polar Surface Area (TPSA)          | Using `Descriptors.TPSA`                                          |
+|------------------------------------------------|-------------------------------------------------------------------|
+| Quantitative Estimation of Drug-likeness (QED) | Using `Descriptors.qed`, with error handling          |
+|------------------------------------------------|-------------------------------------------------------------------|
+| % of sp3 Carbons                               | Using `Lipinski.FractionCSP3`                                     |
+|------------------------------------------------|-------------------------------------------------------------------|
+| % Rotatable Bonds                              | Using a custom function `pct_rotatable_bonds`                     |
+|------------------------------------------------|-------------------------------------------------------------------|
+| % Stereocenters                                | Using a custom function `pct_stereocenters`                       |
+|------------------------------------------------|-------------------------------------------------------------------|
+| % Heteroatoms                                  | Calculating ratio of heteroatoms to total atoms                   |
+|------------------------------------------------|-------------------------------------------------------------------|
+| Number of Rings                                | Using `Lipinski.RingCount` and separate counts for aliphatic and aromatic rings |
+|------------------------------------------------|-------------------------------------------------------------------|
+| Hydrogen Donors/Acceptors                      | Using `Lipinski.NumHDonors` and `Lipinski.NumHAcceptors`          |
+|------------------------------------------------|-------------------------------------------------------------------|
+| Synthetic Accessibility (SA) Score             | Using `sascorer.calculateScore`, with error handling              |
+|------------------------------------------------|-------------------------------------------------------------------|
+
+
+
 ```
