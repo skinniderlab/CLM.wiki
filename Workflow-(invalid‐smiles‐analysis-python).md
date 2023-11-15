@@ -190,5 +190,5 @@ Updates the semantic constraints that SELFIES operates on
         -> Refers to modifying rules or guidelines that govern how SELFIES work
 
 
-Semantic constraints: Rules or guidelines that determine what constitutes a valid or meaningful structure in the context of SELFIES. They ensure that the string accurately represents a possible chemical structure. 
+Semantic constraints: Rules or guidelines that determine what constitutes a valid or meaningful structure in the context of SELFIES. They ensure that the string accurately represents a possible chemical structure. For example, a semantic constraint might dictate how atoms can be connected or wha types of bonds are permissible. 
 ```
