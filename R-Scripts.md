@@ -321,11 +321,11 @@ to
 data/summary/calculate-outcomes/calculate-outcomes-<RNN/transformer>.rds
 ```
 
-# sample-molecules :x:
+# sample-molecules :white_check_mark:
 
 Has parallel implementations for `RNN/transformer` case. We'll only talk about `RNN` here.
 
-## outer-sample-molecules :white_check_mark:
+## outer-sample-molecules
 
 For all parameter combinations that were trained,
 
