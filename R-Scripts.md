@@ -456,7 +456,16 @@ data/parse-valid-smiles/<long_filename_with_params_in_filename>__sample-1-valid-
 data/parse-valid-smiles/<long_filename_with_params_in_filename>__sample-1-valid-freqs.csv
 ```
 
-Calls an inner R script that:
+Calls an inner R script:
+
+The script seems to want to read a `plot-calculate-effect-sizes.txt` (which no step creates) instead of `calculate-effect-sizes.txt` (which the outer script here creates). This is probably an error and the filenames got messed up in the past.
+
+The "valid" file input (`sample-1-valid.csv`) has columns:
+'loss', 'smiles', 'tokens', 'msg', 'error'
+For each of the rows, we calculate the [Cohen's D](https://www.statology.org/cohens-d-in-r/) statistic between the 2 groups - valid/invalid (depending on whether "valid" appears in the `msg` column). This gets written to the `-effect.csv` file.
+
+We also save a table with the "total proportion of each error" (What this means remains to be investigated - look in `inner-calculate-effect-sizes.R` - in the `-freqs.csv` file.
+
 
 # break-SELFIES :x:
 
