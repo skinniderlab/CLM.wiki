@@ -203,7 +203,7 @@ Definitions:
 Semantic constraints: Rules or guidelines that determine what constitutes a valid or meaningful structure in the context of SELFIES. They ensure that the string accurately represents a possible chemical structure. For example, a semantic constraint might dictate how atoms can be connected or wha types of bonds are permissible. 
 ```
 
-#inner-write-outcome-distr.py
+# inner-write-outcome-distr.py
 
 ```
 Reads SMILES/SELFIES from the input and converts it to a list 
@@ -228,7 +228,7 @@ Calculates various chemical descriptors for the molecules
 |------------------------------------------------|-------------------------------------------------------------------|
 | Topological Polar Surface Area (TPSA)          | Using `Descriptors.TPSA`                                          |
 |------------------------------------------------|-------------------------------------------------------------------|
-| Quantitative Estimation of Drug-likeness (QED) | Using `Descriptors.qed`, with error handling          |
+| Quantitative Estimation of Drug-likeness (QED) | Using `Descriptors.qed`, with error handling                      |
 |------------------------------------------------|-------------------------------------------------------------------|
 | % of sp3 Carbons                               | Using `Lipinski.FractionCSP3`                                     |
 |------------------------------------------------|-------------------------------------------------------------------|
@@ -245,6 +245,7 @@ Calculates various chemical descriptors for the molecules
 | Synthetic Accessibility (SA) Score             | Using `sascorer.calculateScore`, with error handling              |
 |------------------------------------------------|-------------------------------------------------------------------|
 
+Appends values of each of the descriptors in a data frame and stores it in the output file
 
 
 ```
