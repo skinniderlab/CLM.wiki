@@ -274,7 +274,7 @@ but `<long_filename_with_params_in_filename>` has `rnn_type=LSTM` somewhere in i
 
 # calculate-outcomes :x:
 
-For the `ChEMBL` and `GDB13` datasets (and for both `SMILES` and `SELFIES`), and for a bunch of parameters (and only considering the parameter combos that are no more than 1 step apart from some defaults), go from
+For the `ChEMBL` and `GDB13` datasets (and for both `SMILES` and `SELFIES`), and for a bunch of parameters (essentially going through all the param combos that were used in the `train-models` step), go from
 
 ```
 data/training_sets/<long_filename_with_params_in_filename>.smi
