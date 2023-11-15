@@ -466,6 +466,15 @@ For each of the rows, we calculate the [Cohen's D](https://www.statology.org/coh
 
 We also save a table with the "total proportion of each error" (What this means remains to be investigated - look in `inner-calculate-effect-sizes.R` - in the `-freqs.csv` file.
 
+## summarise-calculate-effect-sizes
+
+Look at all the different:
+```
+data/parse-valid-smiles/*effect.csv
+data/parse-valid-smiles/*freqs.csv
+```
+
+and create a summary R object `data/summary/sample-molecules/parse-valid-SMILES-RNN.rds` which has the `effects` and `freqs` data.
 
 # break-SELFIES :x:
 
