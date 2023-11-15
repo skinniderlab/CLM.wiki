@@ -274,6 +274,42 @@ but `<long_filename_with_params_in_filename>` has `rnn_type=LSTM` somewhere in i
 
 # calculate-outcomes :x:
 
+For the `ChEMBL` and `GDB13` datasets (and for both `SMILES` and `SELFIES`), and for a bunch of parameters (and only considering the parameter combos that are no more than 1 step apart from some defaults), go from
+
+```
+data/training_sets/<long_filename_with_params_in_filename>.smi
+data/models/<long_filename_with_params_in_filename>/SMILES.smi
+data/models/<long_filename_with_params_in_filename>/timing.csv
+```
+to
+```
+data/outcomes/<long_filename_with_params_in_filename>/outcomes.csv
+```
+
+Calls:
+```
+python python/inner-calculate-outcomes.py \
+  --database $database \
+  --representation $representation \
+  --enum_factor $enum_factor \
+  --n_molecules $n_molecules \
+  --min_tc $min_tc \
+  --sample_idx $sample_idx \
+  --rnn_type $rnn_type \
+  --embedding_size $embedding_size \
+  --hidden_size $hidden_size \
+  --n_layers $n_layers \
+  --dropout $dropout \
+  --batch_size $batch_size \
+  --learning_rate $learning_rate \
+  --max_orig_mols $max_orig_mols \
+  --max_sampled_mols $max_sampled_mols \
+  --train_file $train_file \
+  --sampled_file $sampled_file \
+  --time_file $time_file \
+  --output_file $output_file
+```
+
 # sample-molecules :x:
 
 # break-SELFIES :x:
