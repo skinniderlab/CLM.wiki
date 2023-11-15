@@ -325,7 +325,7 @@ data/summary/calculate-outcomes/calculate-outcomes-<RNN/transformer>.rds
 
 Has parallel implementations for `RNN/transformer` case. We'll only talk about `RNN` here.
 
-## outer-sample-molecules
+## outer-sample-molecules :white_check_mark:
 
 For all parameter combinations that were trained,
 
