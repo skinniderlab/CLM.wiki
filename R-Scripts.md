@@ -370,6 +370,46 @@ python python/inner-sample-molecules-RNN.py \
   --nvstat_file $nvstat_file
 ```
 
+## outer-parse-valid-SMILES-RNN
+
+Goes from
+```
+data/sample/<long_filename_with_params_in_filename>/sample-1.csv
+data/training_sets/<long_filename_with_params_in_filename>.vocab
+data/sample/<long_filename_with_params_in_filename>/time-1.csv
+```
+to
+```
+data/sample/<long_filename_with_params_in_filename>/sample-1-valid.csv
+data/sample/<long_filename_with_params_in_filename>/sample-1-valid-time.csv
+```
+
+Calls
+```
+python python/inner-parse-valid-SMILES.py \
+  --database $database \
+  --representation $representation \
+  --enum_factor $enum_factor \
+  --n_molecules $n_molecules \
+  --min_tc $min_tc \
+  --sample_idx $sample_idx \
+  --rnn_type $rnn_type \
+  --embedding_size $embedding_size \
+  --hidden_size $hidden_size \
+  --n_layers $n_layers \
+  --dropout $dropout \
+  --batch_size $batch_size \
+  --learning_rate $learning_rate \
+  --mol_sample_idx $mol_sample_idx \
+  --max_mols $max_mols \
+  --vocab_file $vocab_file \
+  --input_file $input_file \
+  --check_file $check_file \
+  --output_file $output_file \
+  --time_file $time_file
+done
+```
+
 # break-SELFIES :x:
 
 # outcome-distrs :x:
