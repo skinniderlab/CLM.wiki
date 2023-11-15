@@ -246,6 +246,24 @@ Calculates various chemical descriptors for the molecules
 |------------------------------------------------|-------------------------------------------------------------------|
 
 Appends values of each of the descriptors in a data frame and stores it in the output file
+```
+*** This seems to be similar to the first half of the `inner-calculate-outcomes.py`
 
+# inner-tabulate-molecules.py
+```
+Reads the training SMILES
+Converts each SMILES into molecule with the representation provided as command line argument
+Calculates exact mass of the molecules and rounds it to 6 decimal places
+Calculates molecular formula of each molecule 
+Convert each molecule into canonical SMILES 
+Appends each canonical SMILES, its mass, and its formula into a temporary file
+Reads the temporary file, and calculates the frequency of each canonical SMILES
+Saves the frequency into the output file provided as a command line argument 
+Keeps track of total time taken for the script to run and saves it in a csv file 
+```
+*** This does exactly what the `inner-tablulate-molecules-break-SELFIES.py` does except for updating the semantic constraints on SELFIES
+
+# inner-create-training-sets.py
+```
 
 ```
