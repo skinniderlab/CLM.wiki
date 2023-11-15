@@ -443,6 +443,20 @@ The input "valid" files have columns:
 'loss', 'smiles', 'tokens', 'msg', 'error'
 We filter out rows where `msg` is not `valid`, group rows by `ntile(loss, n = 10)`, and calculate the mean/median of `loss`, as well as the mean of `valid`, and dump these statistics in the output csv file.
 
+## outer-calculate-effect-sizes
+
+Goes from
+```
+data/sample/<long_filename_with_params_in_filename>/sample-1-valid.csv
+data/sample/<long_filename_with_params_in_filename>/sample-1-valid-time.csv
+```
+to
+```
+data/parse-valid-smiles/<long_filename_with_params_in_filename>__sample-1-valid-effect.csv
+data/parse-valid-smiles/<long_filename_with_params_in_filename>__sample-1-valid-freqs.csv
+```
+
+Calls an inner R script that:
 
 # break-SELFIES :x:
 
