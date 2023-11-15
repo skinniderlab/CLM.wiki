@@ -327,6 +327,8 @@ Has parallel implementations for `RNN/transformer` case. We'll only talk about `
 
 ## outer-sample-molecules
 
+For all parameter combinations that were trained,
+
 Goes from:
 ```
 data/training_sets/<long_filename_with_params_in_filename>.smi
@@ -339,6 +341,33 @@ to
 data/sample/<long_filename_with_params_in_filename>/sample-1.csv
 data/sample/<long_filename_with_params_in_filename>/time-1.csv
 data/sample/<long_filename_with_params_in_filename>.nvstat
+```
+
+Calls
+```
+python python/inner-sample-molecules-RNN.py \
+  --database $database \
+  --representation $representation \
+  --enum_factor $enum_factor \
+  --n_molecules $n_molecules \
+  --min_tc $min_tc \
+  --sample_idx $sample_idx \
+  --rnn_type $rnn_type \
+  --embedding_size $embedding_size \
+  --hidden_size $hidden_size \
+  --n_layers $n_layers \
+  --dropout $dropout \
+  --batch_size $batch_size \
+  --learning_rate $learning_rate \
+  --mol_sample_idx $mol_sample_idx \
+  --sample_mols $sample_mols \
+  --input_file $input_file \
+  --vocab_file $vocab_file \
+  --model_file $model_file \
+  --check_file $check_file \
+  --output_file $output_file \
+  --time_file $time_file \
+  --nvstat_file $nvstat_file
 ```
 
 # break-SELFIES :x:
