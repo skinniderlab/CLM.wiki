@@ -323,6 +323,24 @@ data/summary/calculate-outcomes/calculate-outcomes-<RNN/transformer>.rds
 
 # sample-molecules :x:
 
+Has parallel implementations for `RNN/transformer` case. We'll only talk about `RNN` here.
+
+## outer-sample-molecules
+
+Goes from:
+```
+data/training_sets/<long_filename_with_params_in_filename>.smi
+data/training_sets/<long_filename_with_params_in_filename>.vocab
+data/models/<long_filename_with_params_in_filename>/model.pt
+data/models/<long_filename_with_params_in_filename>/timing.csv
+```
+to
+```
+data/sample/<long_filename_with_params_in_filename>/sample-1.csv
+data/sample/<long_filename_with_params_in_filename>/time-1.csv
+data/sample/<long_filename_with_params_in_filename>.nvstat
+```
+
 # break-SELFIES :x:
 
 # outcome-distrs :x:
