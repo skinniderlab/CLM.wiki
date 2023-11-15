@@ -310,7 +310,7 @@ python python/inner-calculate-outcomes.py \
   --output_file $output_file
 ```
 
-# summarise-calculate-outcomes-<RNN/transformer>
+# summarise-calculate-outcomes-<RNN/transformer> :white_check_mark:
 
 Summarizes data for further R use. Goes from:
 ```
