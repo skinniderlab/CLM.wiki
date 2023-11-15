@@ -443,6 +443,10 @@ The input "valid" files have columns:
 'loss', 'smiles', 'tokens', 'msg', 'error'
 We filter out rows where `msg` is not `valid`, group rows by `ntile(loss, n = 10)`, and calculate the mean/median of `loss`, as well as the mean of `valid`, and dump these statistics in the output csv file.
 
+## summarise-write-valid-by-decile
+
+Open all the `data/valid_by_decile/*deciles.csv` files and write out summary information to `data/summary/sample-molecules/valid-by-decile.rds`.
+
 ## outer-calculate-effect-sizes
 
 Goes from
