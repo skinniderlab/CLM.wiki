@@ -188,7 +188,17 @@ This program also doesn't track gradients implied by 'with torch.no_grad()'
 Reads the training SMILES 
 Updates the semantic constraints that SELFIES operates on
         -> Refers to modifying rules or guidelines that govern how SELFIES work
+Reads smiles line by line 
+Converts each SMILES into molecule with the representation provided as command line argument
+Calculates exact mass of the molecules and rounds it to 6 decimal places
+Calculates molecular formula of each molecule 
+Convert each molecule into canonical SMILES 
+Appends each canonical SMILES, its mass, and its formula into a temporary file
+Reads the temporary file, and calculates the frequency of each canonical SMILES
+Saves the frequency into the output file provided as a command line argument 
+Keeps track of total time taken for the script to run and saves it in a csv file 
+```
 
-
+```
 Semantic constraints: Rules or guidelines that determine what constitutes a valid or meaningful structure in the context of SELFIES. They ensure that the string accurately represents a possible chemical structure. For example, a semantic constraint might dictate how atoms can be connected or wha types of bonds are permissible. 
 ```
