@@ -311,6 +311,7 @@ Generates a vocabulary from the processed strings and writes it to a file specif
 
 # inner-write-structural-prior-CV.py8
 
+(Not so confident about the notes here, need to go through it again)
 ```
 Reads train_smiles and test_smiles from specified files
 Generates train_mols and test_mols by cleaning the SMILES strings
