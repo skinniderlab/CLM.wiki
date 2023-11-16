@@ -308,3 +308,21 @@ Selects one fold as the test set and combine the remaining folds into a single t
 Optionally, converts the augmented SMILES into SELFIES, and writes either one of those into a file.
 Generates a vocabulary from the processed strings and writes it to a file specified by `args.vocab_file`.
 ```
+
+# inner-write-structural-prior-CV.py8
+
+```
+Reads train_smiles and test_smiles from specified files
+Generates train_mols and test_mols by cleaning the SMILES strings
+For both training and testing datasets, molecular weights (train_masses, test_masses) and molecular formulas (train_fmlas, test_fmlas) are calculated
+Creates DataFrames for the test and training sets with SMILES, mass, and formula as columns. 
+      New columns mass_known and formula_known are added to the test set to indicate whether the mass and formula are present in the training set.
+Reads and processes PubChem dataset and a dataset from a generative model.
+Empty DataFrames rank_df and tc_df are initialized for later use.
+Iterates through the test set and matches molecules based on their formula and mass with those in the PubChem, generative model, and training datasets.
+   - A tolerance range for mass matching is calculated based on a parts-per-million (ppm) error parameter (args.err_ppm).
+For each test molecule, matches from the datasets are ranked based on certain criteria (random order for PubChem and training, descending order of a feature 'size' for the generative model).
+   - The rank and number of candidates for each match are recorded.
+   - The Tanimoto coefficient (Tc)
+Appends the ranks and Tc values for each test molecule to the rank_df and tc_df DataFrame.
+```
