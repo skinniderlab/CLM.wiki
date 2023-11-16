@@ -278,6 +278,7 @@ Creates enumerator of the smiles using the SmilesEnumerator class
 Augments the SMILES based on user provider enum_factor 
 *** this process uses the same code as the augment_SMILES.py
 Optionally, converts the augmented SMILES into SELFIES, and writes either one of those into a file 
+Generates a vocabulary from the processed strings and writes it to a file specified by `args.vocab_file`.
 
 ```
 
@@ -286,5 +287,4 @@ Definitions:
 Morgan fingerprint (used in cheminformatics): type of circular fingerprint used to represent the structure of a molecule in a fixed-size bit vector
 
 Tanimoto coefficient: statistical measure used to quantify the similarity and diversity of sample sets. Particularly prevalent in the field of cheminformatics for comparing molecular fingerprints.
-
 ```
