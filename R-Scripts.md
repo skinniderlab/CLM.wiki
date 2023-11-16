@@ -480,7 +480,7 @@ The "valid" file input (`sample-1-valid.csv`) has columns:
 'loss', 'smiles', 'tokens', 'msg', 'error'
 For each of the rows, we calculate the [Cohen's D](https://www.statology.org/cohens-d-in-r/) statistic between the 2 groups - valid/invalid (depending on whether "valid" appears in the `msg` column). This gets written to the `-effect.csv` file.
 
-We also save a table with the "total proportion of each error" (What this means remains to be investigated - look in `inner-calculate-effect-sizes.R` - in the `-freqs.csv` file.
+We also save a table with the "total proportion of each error" (What this means remains to be investigated - look in `inner-calculate-effect-sizes.R`) - in the `-freqs.csv` file.
 
 ## summarise-calculate-effect-sizes
 
@@ -493,6 +493,25 @@ data/parse-valid-smiles/*freqs.csv
 and create a summary R object `data/summary/sample-molecules/parse-valid-SMILES-RNN.rds` which has the `effects` and `freqs` data.
 
 # break-SELFIES :x:
+
+## outer-parse-valid-SELFIES
+
+Both `RNN` and `transformer` versions here.
+
+For both `ChEMBL`/`GDB13` datasets and for the `SELFIES` representation, goes through the `sample-1.csv` files created in the `sample-molecules` step and pass them on to the inner `inner-parse-valid-SELFIES.py` script, which uses the `selfies` module to determine which of these generated selfies are structurally viable (by passing certain constraints to the `selfies` module and checking its `stderr` as its trying to parse these out).
+
+The inner file writes out:
+```
+data/sample/<long_filename_with_params_in_filename>/sample-1-constraints=<constraints>-valid.csv
+data/sample/<long_filename_with_params_in_filename>/sample-1-constraints=<constraints>-invalid.csv
+```
+
+## outer-calculate-outcomes-<RNN/transformer>-SELFIES-valid.R
+
+For all the `*-valid.csv` files generated above, passes them on to `inner-calculate-outcomes.py`. This inner file looks at the original smile file and the sampled smiles from `*-valid.csv` files and reports the outcomes in:
+```
+data/outcomes/<long_filename_with_params_in_filename>/outcomes-constraints=<constraints>.csv
+```
 
 # outcome-distrs :x:
 
