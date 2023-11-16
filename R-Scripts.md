@@ -1,13 +1,23 @@
 # Preprocessing :white_check_mark:
 
-## Data to download
-```
-gdb13.1M.freq.ll.smi - GDB-13, File with 1M smiles, from https://zenodo.org/records/7041051
+## Raw data
+
+gdb13.1M.freq.ll.smi
+GDB-13, File with 1M smiles, from [https://zenodo.org/records/7041051](https://zenodo.org/records/7041051)
+
+chembl_28_smiles.txt
+1.86M smiles (from Michael - source unknown)
+
+gdb13_smiles.txt
+2M smiles (from Michael - source unknown)
+
 COCONUT?
+
 FooDB?
+
 LOTUS?
+
 NORMAN?
-```
 
 ### 1) write-smiles-<COCONUT/FooDB/LOTUS/NORMAN>.R
 
