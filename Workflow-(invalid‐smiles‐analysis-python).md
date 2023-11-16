@@ -265,5 +265,21 @@ Keeps track of total time taken for the script to run and saves it in a csv file
 
 # inner-create-training-sets.py
 ```
+Inputs two files: gdb-13_smiles.txt, and chembl_28_smiles.txt, and chooses one or the other depending on user input through command line argument
+Reads the smiles and converts each one of them into respective molecules 
+Filters out invalid molecules and calculates Morgan fingerprint for each one of them 
+Combines the list of smiles and fingerprints and shuffles them using the random seed provided by user through command line argument 
+Unzips the two lists (smiles and fingerprints), and randomly selects a target smiles and a target fingerprints
+Loops through each fingerprint in the list and calculates fingerprint similarity (Tanimoto coefficient) by comparing with the target fingerprint 
+Creates a user provided number of subset SMILES based on fingerprint similarity, that is, if the Tanimoto Coefficient value is greater than the user provided threshold
+
+
+```
+
+Definitions: 
+```
+Morgan fingerprint (used in cheminformatics): type of circular fingerprint used to represent the structure of a molecule in a fixed-size bit vector
+
+Tanimoto coefficient: statistical measure used to quantify the similarity and diversity of sample sets. Particularly prevalent in the field of cheminformatics for comparing molecular fingerprints.
 
 ```
