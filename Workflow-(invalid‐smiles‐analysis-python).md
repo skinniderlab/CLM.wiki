@@ -288,3 +288,23 @@ Morgan fingerprint (used in cheminformatics): type of circular fingerprint used 
 
 Tanimoto coefficient: statistical measure used to quantify the similarity and diversity of sample sets. Particularly prevalent in the field of cheminformatics for comparing molecular fingerprints.
 ```
+
+# inner-preprocess-prior-dataset.py
+
+```
+Reads an input file specified by `args.input_file`, which contains SMILES strings. Converts SMILES string into a list. 
+SMILES strings are converted to molecular representations using a function `clean_mols`.
+Performs a series of cleaning operations on the molecules, including:
+        1. Removing salts and solvents
+        2. Neutralizing charges
+        3. Removing invalid atoms based on a defined set of valid atomic symbols.
+                  * Valid = ['Br', 'C', 'Cl', 'F', 'H', 'I', 'N', 'O', 'P', 'S']
+Cleaned molecules are converted back to canonical SMILES strings.
+*** Similar to python/inner-preprocess-prior-dataset.py and NPS_generation/clean_SMILES.py
+Shuffles canonical SMILES
+Creates args.k number of folds from a shuffled dataset canonical. Each fold is approximately of equal size. 
+Enumerates each of the folds (*** Using the same process as python/inner-preprocess-prior-dataset.py and NPS_generation/augment_SMILES.py)
+Selects one fold as the test set and combine the remaining folds into a single training set.
+Optionally, converts the augmented SMILES into SELFIES, and writes either one of those into a file.
+Generates a vocabulary from the processed strings and writes it to a file specified by `args.vocab_file`.
+```
