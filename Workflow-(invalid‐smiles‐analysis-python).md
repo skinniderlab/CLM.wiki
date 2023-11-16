@@ -272,7 +272,12 @@ Combines the list of smiles and fingerprints and shuffles them using the random 
 Unzips the two lists (smiles and fingerprints), and randomly selects a target smiles and a target fingerprints
 Loops through each fingerprint in the list and calculates fingerprint similarity (Tanimoto coefficient) by comparing with the target fingerprint 
 Creates a user provided number of subset SMILES based on fingerprint similarity, that is, if the Tanimoto Coefficient value is greater than the user provided threshold
-
+Creates enumerator of the smiles using the SmilesEnumerator class
+    - The SmilesEnumerator class: For each SMILES string in the input file, the program generates up to 'enum_factor' different SMILES strings,
+        - does this by repeatedly applying the randomize_smiles
+Augments the SMILES based on user provider enum_factor 
+*** this process uses the same code as the augment_SMILES.py
+Optionally, converts the augmented SMILES into SELFIES, and writes either one of those into a file 
 
 ```
 
