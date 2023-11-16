@@ -11,13 +11,19 @@ chembl_28_smiles.txt
 gdb13_smiles.txt
 2M smiles (from Michael - source unknown)
 
-COCONUT?
+4 datasets referred to as "Prior" datasets
 
-FooDB?
+COCONUT
+407K lines (source unknown)
 
-LOTUS?
+FooDB
+69K lines (source unknown)
 
-NORMAN?
+LOTUS
+276K lines (source unknown)
+
+NORMAN
+65K lines (source unknown)
 
 ### 1) write-smiles-<COCONUT/FooDB/LOTUS/NORMAN>.R
 
@@ -62,12 +68,6 @@ data/prior/inputs/test-database=COCONUT-representation=SMILES-enum_factor=0-samp
 data/prior/inputs/train-database=COCONUT-representation=SMILES-enum_factor=0-sample_idx=1-k=10-cv_fold=8.vocabulary
 ...
 ```
-
-There are 4 "raw" datasets (smile files), with the following no. of lines:
-  - 407270 COCONUT.txt
-  - 69606 FooDB.txt
-  - 276500 LOTUS.txt
-  - 65613 NORMAN.txt
 
 Creates `sh/grids/preprocess-prior-datasets.txt` with columns:
 ```
