@@ -309,7 +309,7 @@ Optionally, converts the augmented SMILES into SELFIES, and writes either one of
 Generates a vocabulary from the processed strings and writes it to a file specified by `args.vocab_file`.
 ```
 
-# inner-write-structural-prior-CV.py8
+# inner-write-structural-prior-CV.py
 
 (Not so confident about the notes here, need to go through it again)
 ```
@@ -335,7 +335,7 @@ Definitions:
             * 1 ppm means that there is one part of the substance in one million parts of the total mixture or solution. (akin to one drop of ink in a large tanker truck filled with water)
             * 10 ppm would then mean ten parts of the substance in one million parts of the mixture or solution.
 
-# inner-write-structural-prior-CV
+# inner-write-pairwise-tc-distribution
 
 ```
 Read training and test sets 
@@ -349,4 +349,54 @@ Creates a new list (smiles1) by indexing into a list called smiles using the ind
 Creates a new list (smiles2) by indexing into a list called smiles using the indices in idx2.
 Creates a list (fps1) by indexing into another list fps.
 Creates a list (fps2) by indexing into fps using idx2.
+Calculates fingerprint similarity. 
 ```
+
+# inner-write-formula-prior-CV
+
+```
+Reads train_smiles and test_smiles from specified files
+Generates train_mols and test_mols by cleaning the SMILES strings
+For both training and testing datasets, molecular weights (train_masses, test_masses) and molecular formulas (train_fmlas, test_fmlas) are calculated
+Creates DataFrames for the test and training sets with SMILES, mass, and formula as columns. 
+      New columns mass_known and formula_known are added to the test set to indicate whether the mass and formula are present in the training set.
+Reads and processes PubChem dataset and a dataset from a generative model.
+Empty DataFrames rank_df and tc_df are initialized for later use.
+Iterates through the test set and matches molecules based on their formula and mass with those in the PubChem, generative model, and training datasets.
+```
+
+# inner-parse-valid-SELFIES
+```
+Loads a vocabulary based on the representation specified in args.representation.
+Opens two files for writing: one for valid molecules (args.valid_file) and one for invalid molecules (args.invalid_file).
+Reads from an input file (args.input_file)
+Implements a function (cat_error) to capture and handle errors, especially those coming from RDKit (Involves redirecting the standard error stream to an error file).
+Splits the line to extract a loss value and a selfies string
+Tries to tokenize the selfies string using the loaded vocabulary. If an error occurs, tokens are set to 'NA'.
+Decodes the selfies string to a SMILES.
+Converts the SMILES string to a molecule object.
+If the molecule object is None (indicating an invalid molecule), the script reads error messages, concatenates them into a single string (validity), and writes the details to the invalid output file.
+If the molecule is valid, it writes the details to the valid output file.
+```
+
+Functions used: 
+
+cat_error(errors):
+
+```
+Initializes an empty list to hold the categorized errors
+Iterates through each error message in the errors list.
+Looks for specific keywords in each error message to categorize it. The categories are based on common issues encountered in SMILES strings and their parsing/validation:
+             Syntax Error: If the error message contains "Error" but not "while parsing", it's categorized as a syntax error.
+             Bond Exists Error: If the message includes "ring closure", it's categorized as a bond existing error.
+             Parentheses Error: Errors related to parentheses, whether they are specifically mentioned or implied by other terms like "atoms", are categorized as parentheses errors.
+             Valence Error: If the error message contains "valence", it's categorized as a valence error.
+             Aromaticity Error: Errors including terms like "kekulize" or "marked aromatic" are categorized as aromaticity errors.
+Uses regular expressions (via the re module) to further refine and simplify the error messages
+All the categorized errors are joined together into a single string, separated by semicolons, and returned. This string provides a concise summary of the types of errors encountered.
+
+```
+
+# inner-parse-valid-SMILES
+
+Does the same as the above script except with SMILES instead of SELFIES. 
