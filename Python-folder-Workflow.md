@@ -332,5 +332,14 @@ Definitions:
 
 10 ppm range: a concentration or amount of a particular substance that is equal to 10 parts per million (ppm) in a given context. 
 
-             * 1 ppm means that there is one part of the substance in one million parts of the total mixture or solution. (akin to one drop of ink in a large tanker truck filled with water)
+            * 1 ppm means that there is one part of the substance in one million parts of the total mixture or solution. (akin to one drop of ink in a large tanker truck filled with water)
             * 10 ppm would then mean ten parts of the substance in one million parts of the mixture or solution.
+
+# inner-write-structural-prior-CV
+
+```
+Read training and test sets 
+Converts each SMILES to molecules 
+Get fingerprints 
+
+```
