@@ -341,5 +341,12 @@ Definitions:
 Read training and test sets 
 Converts each SMILES to molecules 
 Get fingerprints 
-
+Creates a range of indices from 0 to the length of the mols 
+Generates a list of pairs where each pair is a random sample of two indices from idxs. The number of pairs generated is determined by args.n.
+Extracts the first index from each pair in pairs and stores them in the list idx1.
+Extracts the second index from each pair in pairs and stores them in the list idx2.
+Creates a new list (smiles1) by indexing into a list called smiles using the indices in idx1.
+Creates a new list (smiles2) by indexing into a list called smiles using the indices in idx2.
+Creates a list (fps1) by indexing into another list fps.
+Creates a list (fps2) by indexing into fps using idx2.
 ```
