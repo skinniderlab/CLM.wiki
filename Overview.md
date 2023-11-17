@@ -44,4 +44,5 @@ VIII. Prior (important!)
   - For an unknown molecule with a given mass, find out which of the generated molecules with that mass (with some margin of error), is most frequent in our sampled dataset. Our sampling is likely to follow the real-life distribution.
   - *-formula-prior.R scripts evaluate the samples from the point of view of the atoms (just the formula)
   - *-structural-prior.R scripts evaluate it from a 2D representation point of view.
+  These two scripts write out a csv file for the structural/formula matches against entries in PubChem. The resulting csv.gz is used for human evaluation.
 ```
