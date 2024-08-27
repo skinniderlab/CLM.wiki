@@ -45,7 +45,7 @@ pytest
 
 ## Contributing to `clm`
 
-- Make sure that `clm` is installed in developer mode as described above. **Start a new branch**.
+- Make sure that `clm` is installed in editable mode as described above. **Start a new branch**.
 ```
 cd <path/to/repo/clone>
 git checkout -b <your_awesome_branch_name>
