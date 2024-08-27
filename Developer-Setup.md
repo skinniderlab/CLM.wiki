@@ -45,10 +45,10 @@ pytest
 
 ## Contributing to `clm`
 
-- Make sure that `clm` is installed in editable mode as described above. **Start a new branch**.
+- Make sure that `clm` is installed in editable mode as described above. **Start a new branch**, prefixed with your initials (e.g. `jd/`)
 ```
 cd <path/to/repo/clone>
-git checkout -b <your_awesome_branch_name>
+git checkout -b jd/my_awesome_branch
 ```
 
 - Install the [pre-commit](https://pre-commit.com/) hook. This will allow you to identify style/formatting/coding issues every time you commit your code. Pre-commit automatically formats the files in your repository according to certain standards, and/or warns you if certain best practices are not followed.
