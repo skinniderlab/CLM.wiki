@@ -26,7 +26,7 @@ To contribute to CLM, follow these guidelines to set up a local environment for 
 
 1. Clone the repository and enter it:
    ```
-   git clone https://github.com/skinniderlab/CLM
+   git clone git@github.com:skinniderlab/CLM.git
    cd CLM
    ```
 
